@@ -6,6 +6,7 @@
 | PCServerWS | PC | Server Only | Websockets without SSL |
 | WebglWS | WebGL | | Websockets without SSL |
 | LinuxServerWS | Linux | Server Only | Websockets without SSL |
+| WebglWSS | WebGL | | Websockets with SSL |
 
 # Machine Configurations
 
@@ -43,7 +44,7 @@ As I play, the PC client seems to experience no drift. However after a few minut
 ![Mirror Bug 1 - Client 1 screenshot](https://www.jimu.net/images/pong/ss009.png)
 
 
-# Bug 1 Case c - PC vs WebGL on Linux Server
+# Bug 1 Case c - PC vs WebGL with Linux Server
 I now swap the `PC Server only build` with a `Linux Server only build` running on my linux server @ 192.168.254.234. I didn't restart either of the clients, just disconnected from localhost and then connected to linux server.  It runs fine for a few minutes, but then the WebGL client paddle location starts to drift east toward the opponent. Another 4-5 minutes, and the Windows client's paddle starts to drift toward the opponent too.
 
 | Role   | Build         | Machine | OS         | Status            | Screenshot |
@@ -51,3 +52,33 @@ I now swap the `PC Server only build` with a `Linux Server only build` running o
 | server | LinuxServerWS | osaka   | Linux      | command line      | [Screenshot](https://www.jimu.net/images/pong/ss010linuxserv.png) |
 | client | WebglWS       | J1152   | W10/Chrome | Paddle drift      | [Screenshot](https://www.jimu.net/images/pong/ss012webgl.png) |
 | client | PCWS          | J1152   | W10        | Paddle drift      | [Screenshot](https://www.jimu.net/images/pong/ss011pc.png)  |
+
+# Bug 1 Case d - WebGL-WSS vs WebGL-WSS with Apache WSS-to-WS Proxy on port 7777 to Linux Server (port 7778)
+
+* The server is running WS on port 7778. The build did not configure a certificate
+* The clients are running WSS on port 7777. This build also did not configure a certificate
+* Unfortunately, both clients paddles are still drifting
+
+| Role   | Build         | Machine | OS         | Status            | Screenshot |
+|--------|---------------|---------|------------|-------------------|------------|
+| server | LinuxServerWS | osaka   | Linux      | command line      | [Screenshot](https://www.jimu.net/images/pong/ss014.png) |
+| server | Apache        | osaka   | Linux      | command line      | [Screenshot](https://www.jimu.net/images/pong/ss015.png) |
+| client | WebglWS       | J1152   | W10/Chrome | Paddle drift      | [Screenshot](https://www.jimu.net/images/pong/ss016.png) |
+| client | WebglWS       | J1152   | W10        | Paddle drift      | [Screenshot](https://www.jimu.net/images/pong/ss017.png) |
+
+# Bug 1 Case e - WebGL-WSS vs PC-WSS with Apache WSS-to-WS Proxy on port 7777 to Linux Server (port 7778)
+
+* PC WSS build runs without certificate and can play against WebGL client
+
+| Role   | Build         | Machine | OS         | Status            | Screenshot |
+|--------|---------------|---------|------------|-------------------|------------|
+| server | LinuxServerWS | osaka   | Linux      | command line      |   |
+| server | Apache        | osaka   | Linux      | command line      |   |
+| client | WebglWS       | J1152   | W10/Chrome | Paddle drift      |   |
+| client | PCWS          | J1152   | W10        | Paddle drift      | [Screenshot](https://www.jimu.net/images/pong/ss018.png) |
+
+# Bug 2 - 3 players connect and there are 3 paddles
+[Screenshot](https://www.jimu.net/images/pong/ss019.png) 
+
+#Bug 3 - Client tries to connect to a non-existent server. When user hits cancel, an uncaught exception is thrown.
+[Screenshot](https://www.jimu.net/images/pong/ss020.png) 

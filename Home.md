@@ -77,8 +77,21 @@ I now swap the `PC Server only build` with a `Linux Server only build` running o
 | client | WebglWS       | J1152   | W10/Chrome | Paddle drift      |   |
 | client | PCWS          | J1152   | W10        | Paddle drift      | [Screenshot](https://www.jimu.net/images/pong/ss018.png) |
 
+
+
+* PC WSS build runs without certificate and can play against WebGL client connecting from github host
+
+| Role   | Build         | Machine | OS         | Status            | Screenshot |
+|--------|---------------|---------|------------|-------------------|------------|
+| server | LinuxServerWS | osaka   | Linux      | command line      |   |
+| server | Apache        | osaka   | Linux      | command line      |   |
+| client | PCWS          | J1152   | W10        | Paddle drift      | [Screenshot](https://www.jimu.net/images/pong/ss022.png)   |
+| client | WebglWS       | J1050   | W10/Chrome | Paddle drift      | [Screenshot](https://www.jimu.net/images/pong/ss021.png) |
+
+Drift.  lag seems increased, possibly due to using remote desktop to J1050
+
 # Bug 2 - 3 players connect and there are 3 paddles
 [Screenshot](https://www.jimu.net/images/pong/ss019.png) 
 
-#Bug 3 - Client tries to connect to a non-existent server. When user hits cancel, an uncaught exception is thrown.
+# Bug 3 - Client tries to connect to a non-existent server. When user hits cancel, an uncaught exception is thrown.
 [Screenshot](https://www.jimu.net/images/pong/ss020.png) 

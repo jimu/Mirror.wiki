@@ -140,7 +140,9 @@ Secure checkbox is checked
 ![Mirror Bug 4 - Editor Screenshot](https://www.jimu.net/images/pong/ss024inspector.png)  
 ![Mirror Bug 4 - Inspector Panel](https://www.jimu.net/images/pong/ss025inspector.png)  
 ![Mirror Bug 4 - Build settings](https://www.jimu.net/images/pong/ss026build.png)  
-![Mirror Bug 4 - Build settings](https://www.jimu.net/images/pong/ss027SecureUnchecked.png)  
-## Secure checkbox is unchecked
 ![Mirror Bug 4 - Build settings](https://www.jimu.net/images/pong/ss028SecureChecked.png)  
+
+## Secure checkbox is unchecked
+Clear the check box and Telepathy disappears
+![Mirror Bug 4 - Build settings](https://www.jimu.net/images/pong/ss027SecureUnchecked.png)  
 

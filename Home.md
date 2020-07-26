@@ -7,6 +7,7 @@
 | WebglWS | WebGL | | Websockets without SSL |
 | LinuxServerWS | Linux | Server Only | Websockets without SSL |
 | WebglWSS | WebGL | | Websockets with SSL |
+| LinuxServerWSS | Linux | Server Only | Websockets with SSL |
 
 # Machine Configurations
 
@@ -95,3 +96,51 @@ Drift.  lag seems increased, possibly due to using remote desktop to J1050
 
 # Bug 3 - Client tries to connect to a non-existent server. When user hits cancel, an uncaught exception is thrown.
 [Screenshot](https://www.jimu.net/images/pong/ss020.png) 
+
+# Bug 4 - WSS Server: ReadMessageBlocking: possible allocation attack with a header of: 369295618 bytes.
+
+Server Output:
+
+      [jimu@osaka LinuxServerWSS]$ ./LinuxServerWSS.x86_64
+      Set current directory to /home/jimu/mirror/LinuxServerWSS
+      Found path: /home/jimu/mirror/LinuxServerWSS/LinuxServerWSS.x86_64
+      Mono path[0] = '/home/jimu/mirror/LinuxServerWSS/LinuxServerWSS_Data/Managed'
+      Mono config path = '/home/jimu/mirror/LinuxServerWSS/LinuxServerWSS_Data/MonoBleedingEdge/etc'
+      Initialize engine version: 2019.4.4f1 (1f1dac67805b)
+      [Subsystems] Discovering subsystems at path /home/jimu/mirror/LinuxServerWSS/LinuxServerWSS_Data/UnitySubsystems
+      Forcing GfxDevice: Null
+      GfxDevice: creating device client; threaded=0
+      NullGfxDevice:
+	  Version:  NULL 1.0 [1.0]
+	  Renderer: Null Device
+	  Vendor:   Unity Technologies
+      Begin MonoManager ReloadAssembly
+      - Completed reload, in  0.054 seconds
+      Websocket transport initialized!
+      (Filename: ./Runtime/Export/Debug/Debug.bindings.h Line: 35)
+      
+      UnloadTime: 0.363994 ms
+      TelepathyTransport initialized!
+      (Filename: ./Runtime/Export/Debug/Debug.bindings.h Line: 35)
+      
+      Server: Start port=7777
+      (Filename: ./Runtime/Export/Debug/Debug.bindings.h Line: 35)
+      
+      Server: listening port=7777
+      (Filename: ./Runtime/Export/Debug/Debug.bindings.h Line: 35)
+      
+      ReadMessageBlocking: possible allocation attack with a header of: 369295618 bytes.
+      (Filename: ./Runtime/Export/Debug/Debug.bindings.h Line: 35)
+      
+      ReadMessageBlocking: possible allocation attack with a header of: 369295618 bytes.
+      (Filename: ./Runtime/Export/Debug/Debug.bindings.h Line: 35)
+
+## Secure Build
+Secure checkbox is checked
+![Mirror Bug 4 - Editor Screenshot](https://www.jimu.net/images/pong/ss024inspector.png)  
+![Mirror Bug 4 - Inspector Panel](https://www.jimu.net/images/pong/ss025inspector.png)  
+![Mirror Bug 4 - Build settings](https://www.jimu.net/images/pong/ss026build.png)  
+![Mirror Bug 4 - Build settings](https://www.jimu.net/images/pong/ss027SecureUnchecked.png)  
+## Secure checkbox is unchecked
+![Mirror Bug 4 - Build settings](https://www.jimu.net/images/pong/ss028SecureChecked.png)  
+

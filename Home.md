@@ -1,4 +1,4 @@
-**Configurations:**
+## Build Configurations
 
 | Name | Build Target | Server Only | Transport |
 |-|-|-|-|
@@ -7,28 +7,47 @@
 | WebglWS | WebGL | | Websockets without SSL |
 | LinuxServerWS | Linux | Server Only | Websockets without SSL |
 
-# Bug 1 - Paddle drift on two WebGL clients
+# Machine Configurations
+
+| Name | OS | Kernel | Browser | CPU | Mem |
+|-|-|-|-|-|-|
+| J1152 | Win10 Pro x64 | 1909 Build 18363.836 | Chrome 83.0.4103.116 x64 | Intel i5-6500 @ 3.2GHz | 32GB |
+| J1050 | Win10 Pro x64 | 1909 Build 18363.836 | Chrome 84.0.4147.89  x64 | Intel i5-4590 @ 3.3GHz | 20GB |
+| Osaka | CentOS 8.1.1911 | Linux 4.18.0-147.el8.x86_64 x86_64 | n/a | Intel i5-6500 CPU @ 3.20GHz | 8GB |
+
+
+# Bug 1 Case a - Paddle drift on two WebGL clients
 
 Each WebGL player's paddles drifts slowly toward middle of screen, though the player's own paddle appears in the correct column.  The Server bounces ball between drifted paddle positions. Ball passes through paddles drawn in the correct column;
 
-| Role   | Build      | Machine  | OS         | Browser                  | Status            | Screenshot |
-|--------|------------|----------|------------|--------------------------|-------------------|------------|
-| server | PCServerWS | J1152    | Win10Pro32 | command line             | No errors logged  | [Screenshot](https://www.jimu.net/images/pong/ss003.png) |
-| client | WebglWS    | J1152    | Win10Pro32 | Chrome 83.0.4103.116 x64 | Paddle drift      | [Screenshot](https://www.jimu.net/images/pong/ss001.png) |
-| client | WebglWS    | J1152    | Win10Pro32 | Chrome 83.0.4103.116 x64 | Paddle drift      | [Screenshot](https://www.jimu.net/images/pong/ss002.png) |
+| Role   | Build      | Machine  | OS           | Status            | Screenshot |
+|--------|------------|----------|--------------|-------------------|------------|
+| server | PCServerWS | J1152    | Win10        | No errors logged  | [Screenshot](https://www.jimu.net/images/pong/ss003.png) |
+| client | WebglWS    | J1152    | Win10/Chrome | Paddle drift      | [Screenshot](https://www.jimu.net/images/pong/ss001.png) |
+| client | WebglWS    | J1152    | Win10/Chrome | Paddle drift      | [Screenshot](https://www.jimu.net/images/pong/ss002.png) |
 
 ![Mirror Bug 1 - Client 1 screenshot](https://www.jimu.net/images/pong/ss004.png)
 
-# Bug 1a - PC vs WebGL
+# Bug 1 Case b - PC vs WebGL
 
 I disconnect one WebGL client and have a PC Build client connect to the server. The server treats the WebGL client's paddle in the drifted position. The ball bounces through the WebGL player's paddle.
 
 As I play, the PC client seems to experience no drift. However after a few minutes, the PC paddle can be seen on the other player's screen (the webgl client) to be drifting up and to the left (northwest drift).  After a while it starts to drift north and then northeast
 
-| Role   | Build      | Machine  | OS         | Browser                  | Status            | Screenshot |
-|--------|------------|----------|------------|--------------------------|-------------------|------------|
-| server | PCServerWS | J1152    | Win10Pro32 | command line             | No errors logged  |   |
-| client | WebglWS    | J1152    | Win10Pro32 | Chrome 83.0.4103.116 x64 | Paddle drift      | [Screenshot](https://www.jimu.net/images/pong/ss006.png) [#2](https://www.jimu.net/images/pong/ss008webgl2.png) |
-| client | PCWS       | J1152    | Win10Pro32 | n/a                      | Paddle drift      | [Screenshot](https://www.jimu.net/images/pong/ss005.png) [#2](https://www.jimu.net/images/pong/ss007pc2.png) |
+| Role   | Build      | Machine  | OS         | Status            | Screenshot |
+|--------|------------|----------|------------|-------------------|------------|
+| server | PCServerWS | J1152    | Win10Pro32 | command line      | No errors logged  |   |
+| client | WebglWS    | J1152    | Win10Pro32 | Paddle drift      | [Screenshot](https://www.jimu.net/images/pong/ss006.png) [#2](https://www.jimu.net/images/pong/ss008webgl2.png) |
+| client | PCWS       | J1152    | Win10Pro32 | Paddle drift (less) | [Screenshot](https://www.jimu.net/images/pong/ss005.png) [#2](https://www.jimu.net/images/pong/ss007pc2.png) |
 
 ![Mirror Bug 1 - Client 1 screenshot](https://www.jimu.net/images/pong/ss009.png)
+
+
+# Bug 1 Case c - PC vs WebGL on Linux Server
+I now swap the `PC Server only build` with a `Linux Server only build` running on my linux server @ 192.168.254.234. I didn't restart either of the clients, just disconnected from localhost and then connected to linux server.  It runs fine for a few minutes, but then the WebGL client paddle location starts to drift east toward the opponent. Another 4-5 minutes, and the Windows client's paddle starts to drift toward the opponent too.
+
+| Role   | Build         | Machine | OS         | Status            | Screenshot |
+|--------|---------------|---------|------------|-------------------|------------|
+| server | LinuxServerWS | osaka   | Linux      | command line      | [Screenshot](https://www.jimu.net/images/pong/ss010linuxserv.png) |
+| client | WebglWS       | J1152   | W10/Chrome | Paddle drift      | [Screenshot](https://www.jimu.net/images/pong/ss012webgl.png) |
+| client | PCWS          | J1152   | W10        | Paddle drift      | [Screenshot](https://www.jimu.net/images/pong/ss011pc.png)  |
